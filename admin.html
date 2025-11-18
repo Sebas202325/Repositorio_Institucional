@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Panel de administración del repositorio">
+    <title>Panel de Administración - E.T Prof. Jose Ricardo Guillen Suárez</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>E.T Prof. Jose Ricardo Guillen Suárez</h1>
+                    <p class="subtitle">Panel de Administración</p>
+                </div>
+                <nav class="nav" id="mainNav">
+                    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                    <ul class="nav-menu" id="navMenu">
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="repositorio.html">Repositorio</a></li>
+                        <li><a href="busqueda.html">Búsqueda Avanzada</a></li>
+                        <li><a href="admin.html" class="active">Panel Admin</a></li>
+                        <li><a href="#" id="logoutBtn" class="btn-logout">Cerrar Sesión</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <h2>Panel de Administración</h2>
+                <p>Gestiona los documentos del repositorio institucional</p>
+            </div>
+        </section>
+
+        <section class="admin-section">
+            <div class="container">
+                <div class="admin-tabs">
+                    <button class="tab-btn active" data-tab="add">Agregar Documento</button>
+                    <button class="tab-btn" data-tab="manage">Gestionar Documentos</button>
+                    <button class="tab-btn" data-tab="stats">Estadísticas</button>
+                </div>
+
+                <div class="tab-content active" id="addTab">
+                    <div class="admin-card">
+                        <h3>Agregar Nuevo Documento</h3>
+                        <form id="addDocumentForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="docTitle">Título del documento *</label>
+                                    <input type="text" id="docTitle" required placeholder="Título completo del documento">
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="docAuthor">Autor(es) *</label>
+                                    <input type="text" id="docAuthor" required placeholder="Nombre completo del autor">
+                                </div>
+                                <div class="form-group">
+                                    <label for="docCategory">Categoría *</label>
+                                    <select id="docCategory" required>
+                                        <option value="">Seleccionar categoría</option>
+                                        <option value="tesis">Tesis de Grado</option>
+                                        <option value="proyectos">Proyectos</option>
+                                        <option value="investigacion">Investigaciones</option>
+                                        <option value="manuales">Manuales</option>
+                                        <option value="articulos">Artículos</option>
+                                        <option value="otros">Otros</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="docDate">Fecha de publicación *</label>
+                                    <input type="date" id="docDate" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="docPages">Número de páginas</label>
+                                    <input type="number" id="docPages" min="1" placeholder="Ej: 50">
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="docKeywords">Palabras clave</label>
+                                    <input type="text" id="docKeywords" placeholder="Separadas por comas">
+                                    <small>Ejemplo: educación, tecnología, investigación</small>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="docDescription">Descripción / Resumen *</label>
+                                    <textarea id="docDescription" rows="4" required placeholder="Breve descripción del contenido del documento"></textarea>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="docUrl">URL del documento (opcional)</label>
+                                    <input type="url" id="docUrl" placeholder="https://ejemplo.com/documento.pdf">
+                                    <small>Enlace al archivo PDF o documento digital</small>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">Agregar Documento</button>
+                                <button type="reset" class="btn btn-secondary">Limpiar Formulario</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="manageTab">
+                    <div class="admin-card">
+                        <div class="manage-header">
+                            <h3>Documentos Registrados</h3>
+                            <div class="manage-actions">
+                                <input type="text" id="filterDocuments" placeholder="Filtrar documentos..." class="filter-input">
+                            </div>
+                        </div>
+                        <div class="documents-table-container">
+                            <table class="documents-table" id="documentsTable">
+                                <thead>
+                                    <tr>
+                                        <th>Título</th>
+                                        <th>Autor</th>
+                                        <th>Categoría</th>
+                                        <th>Fecha</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="documentsTableBody">
+                                    <tr>
+                                        <td colspan="5" class="empty-table">No hay documentos registrados</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="statsTab">
+                    <div class="admin-card">
+                        <h3>Estadísticas del Repositorio</h3>
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-icon">📚</div>
+                                <h3 class="stat-number" id="statTotal">0</h3>
+                                <p>Total de Documentos</p>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">📖</div>
+                                <h3 class="stat-number" id="statTesis">0</h3>
+                                <p>Tesis</p>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">💡</div>
+                                <h3 class="stat-number" id="statProyectos">0</h3>
+                                <p>Proyectos</p>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">🔍</div>
+                                <h3 class="stat-number" id="statInvestigacion">0</h3>
+                                <p>Investigaciones</p>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">📋</div>
+                                <h3 class="stat-number" id="statManuales">0</h3>
+                                <p>Manuales</p>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">📰</div>
+                                <h3 class="stat-number" id="statArticulos">0</h3>
+                                <p>Artículos</p>
+                            </div>
+                        </div>
+
+                        <div class="stats-details">
+                            <h4>Documentos Recientes</h4>
+                            <div id="recentDocsList" class="recent-docs-list">
+                                <p class="empty-state-text">No hay documentos recientes</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>E.T Prof. Jose Ricardo Guillen Suárez</h3>
+                    <p>Repositorio Institucional</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="repositorio.html">Repositorio</a></li>
+                        <li><a href="busqueda.html">Búsqueda</a></li>
+                        <li><a href="admin.html">Panel Admin</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contacto</h4>
+                    <p>Para más información sobre el repositorio, contacta con la administración de la institución.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 E.T Prof. Jose Ricardo Guillen Suárez. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="notification" class="notification"></div>
+
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeEditModal">&times;</button>
+            <div id="editModalBody"></div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

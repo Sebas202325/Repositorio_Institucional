@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Catálogo de documentos del Repositorio Institucional">
+    <title>Repositorio - E.T Prof. Jose Ricardo Guillen Suárez</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>E.T Prof. Jose Ricardo Guillen Suárez</h1>
+                    <p class="subtitle">Repositorio Institucional</p>
+                </div>
+                <nav class="nav" id="mainNav">
+                    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                    <ul class="nav-menu" id="navMenu">
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="repositorio.html" class="active">Repositorio</a></li>
+                        <li><a href="busqueda.html">Búsqueda Avanzada</a></li>
+                        <li><a href="login.html" class="btn-login">Administrar</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <h2>Catálogo de Documentos</h2>
+                <p>Explora nuestra colección de documentos académicos y recursos educativos</p>
+            </div>
+        </section>
+
+        <section class="repository-content">
+            <div class="container">
+                <div class="repository-layout">
+                    <aside class="filters-sidebar">
+                        <div class="filter-section">
+                            <h3>Búsqueda Rápida</h3>
+                            <div class="search-box">
+                                <input type="text" id="quickSearch" placeholder="Buscar documentos...">
+                                <button type="button" id="searchBtn">🔍</button>
+                            </div>
+                        </div>
+
+                        <div class="filter-section">
+                            <h3>Categorías</h3>
+                            <div class="filter-group">
+                                <label class="filter-option">
+                                    <input type="radio" name="category" value="todas" checked>
+                                    <span>Todas las categorías</span>
+                                </label>
+                                <label class="filter-option">
+                                    <input type="radio" name="category" value="tesis">
+                                    <span>Tesis de Grado</span>
+                                </label>
+                                <label class="filter-option">
+                                    <input type="radio" name="category" value="proyectos">
+                                    <span>Proyectos</span>
+                                </label>
+                                <label class="filter-option">
+                                    <input type="radio" name="category" value="investigacion">
+                                    <span>Investigaciones</span>
+                                </label>
+                                <label class="filter-option">
+                                    <input type="radio" name="category" value="manuales">
+                                    <span>Manuales</span>
+                                </label>
+                                <label class="filter-option">
+                                    <input type="radio" name="category" value="articulos">
+                                    <span>Artículos</span>
+                                </label>
+                                <label class="filter-option">
+                                    <input type="radio" name="category" value="otros">
+                                    <span>Otros</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="filter-section">
+                            <h3>Ordenar por</h3>
+                            <select id="sortBy" class="filter-select">
+                                <option value="recent">Más recientes</option>
+                                <option value="oldest">Más antiguos</option>
+                                <option value="title-asc">Título (A-Z)</option>
+                                <option value="title-desc">Título (Z-A)</option>
+                                <option value="author">Autor</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-section">
+                            <button type="button" id="clearFilters" class="btn btn-secondary btn-block">Limpiar Filtros</button>
+                        </div>
+                    </aside>
+
+                    <div class="repository-main">
+                        <div class="results-header">
+                            <p class="results-count">Mostrando <span id="resultsCount">0</span> documentos</p>
+                            <button type="button" id="toggleFilters" class="btn-toggle-filters">Filtros</button>
+                        </div>
+
+                        <div class="documents-list" id="documentsList">
+                            <div class="empty-state">
+                                <div class="empty-icon">📚</div>
+                                <h3>No hay documentos disponibles</h3>
+                                <p>Aún no se han agregado documentos al repositorio.</p>
+                                <a href="login.html" class="btn btn-primary">Agregar Documentos</a>
+                            </div>
+                        </div>
+
+                        <div class="pagination" id="pagination" style="display: none;">
+                            <button type="button" class="btn-page" id="prevPage">← Anterior</button>
+                            <span class="page-info" id="pageInfo">Página 1 de 1</span>
+                            <button type="button" class="btn-page" id="nextPage">Siguiente →</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>E.T Prof. Jose Ricardo Guillen Suárez</h3>
+                    <p>Repositorio Institucional</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="repositorio.html">Repositorio</a></li>
+                        <li><a href="busqueda.html">Búsqueda</a></li>
+                        <li><a href="login.html">Administración</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contacto</h4>
+                    <p>Para más información sobre el repositorio, contacta con la administración de la institución.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 E.T Prof. Jose Ricardo Guillen Suárez. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="notification" class="notification"></div>
+
+    <div id="documentModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeModal">&times;</button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/repository.js"></script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Repositorio Institucional de la E.T Prof. Jose Ricardo Guillen Suárez">
+    <title>Repositorio Institucional - E.T Prof. Jose Ricardo Guillen Suárez</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>E.T Prof. Jose Ricardo Guillen Suárez</h1>
+                    <p class="subtitle">Repositorio Institucional</p>
+                </div>
+                <nav class="nav" id="mainNav">
+                    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                    <ul class="nav-menu" id="navMenu">
+                        <li><a href="index.html" class="active">Inicio</a></li>
+                        <li><a href="repositorio.html">Repositorio</a></li>
+                        <li><a href="busqueda.html">Búsqueda Avanzada</a></li>
+                        <li><a href="login.html" class="btn-login">Administrar</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h2>Bienvenido al Repositorio Institucional</h2>
+                    <p>Accede a documentos académicos, investigaciones, proyectos y recursos educativos de nuestra institución</p>
+                    <div class="hero-buttons">
+                        <a href="repositorio.html" class="btn btn-primary">Explorar Repositorio</a>
+                        <a href="busqueda.html" class="btn btn-secondary">Búsqueda Avanzada</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">📚</div>
+                        <h3 class="stat-number" id="totalDocuments">0</h3>
+                        <p>Documentos</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🎓</div>
+                        <h3 class="stat-number" id="totalProjects">0</h3>
+                        <p>Proyectos</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📄</div>
+                        <h3 class="stat-number" id="totalThesis">0</h3>
+                        <p>Tesis</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🔬</div>
+                        <h3 class="stat-number" id="totalResearch">0</h3>
+                        <p>Investigaciones</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="categories">
+            <div class="container">
+                <h2 class="section-title">Categorías de Documentos</h2>
+                <div class="categories-grid">
+                    <a href="repositorio.html?categoria=tesis" class="category-card">
+                        <div class="category-icon">📖</div>
+                        <h3>Tesis de Grado</h3>
+                        <p>Trabajos de investigación de estudiantes</p>
+                    </a>
+                    <a href="repositorio.html?categoria=proyectos" class="category-card">
+                        <div class="category-icon">💡</div>
+                        <h3>Proyectos</h3>
+                        <p>Proyectos académicos y técnicos</p>
+                    </a>
+                    <a href="repositorio.html?categoria=investigacion" class="category-card">
+                        <div class="category-icon">🔍</div>
+                        <h3>Investigaciones</h3>
+                        <p>Artículos y estudios científicos</p>
+                    </a>
+                    <a href="repositorio.html?categoria=manuales" class="category-card">
+                        <div class="category-icon">📋</div>
+                        <h3>Manuales</h3>
+                        <p>Guías y documentación técnica</p>
+                    </a>
+                    <a href="repositorio.html?categoria=articulos" class="category-card">
+                        <div class="category-icon">📰</div>
+                        <h3>Artículos</h3>
+                        <p>Publicaciones y ensayos académicos</p>
+                    </a>
+                    <a href="repositorio.html?categoria=otros" class="category-card">
+                        <div class="category-icon">📁</div>
+                        <h3>Otros Documentos</h3>
+                        <p>Material educativo diverso</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="recent-documents">
+            <div class="container">
+                <h2 class="section-title">Documentos Recientes</h2>
+                <div class="documents-grid" id="recentDocuments">
+                    <div class="empty-state">
+                        <p>No hay documentos disponibles. <a href="login.html">Inicia sesión</a> para agregar documentos.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="about">
+            <div class="container">
+                <div class="about-content">
+                    <h2>Acerca del Repositorio</h2>
+                    <p>El Repositorio Institucional de la E.T Prof. Jose Ricardo Guillen Suárez es una plataforma digital que reúne, preserva y difunde la producción académica, científica y técnica de nuestra comunidad educativa.</p>
+                    <p>Nuestro objetivo es facilitar el acceso al conocimiento generado en la institución, promover la investigación y contribuir al desarrollo educativo de la región.</p>
+                    <div class="about-features">
+                        <div class="feature">
+                            <h4>✓ Acceso Libre</h4>
+                            <p>Consulta gratuita de documentos</p>
+                        </div>
+                        <div class="feature">
+                            <h4>✓ Búsqueda Avanzada</h4>
+                            <p>Filtros por categoría, autor y fecha</p>
+                        </div>
+                        <div class="feature">
+                            <h4>✓ Preservación Digital</h4>
+                            <p>Conservación del patrimonio académico</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>E.T Prof. Jose Ricardo Guillen Suárez</h3>
+                    <p>Repositorio Institucional</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="repositorio.html">Repositorio</a></li>
+                        <li><a href="busqueda.html">Búsqueda</a></li>
+                        <li><a href="login.html">Administración</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contacto</h4>
+                    <p>Para más información sobre el repositorio, contacta con la administración de la institución.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 E.T Prof. Jose Ricardo Guillen Suárez. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="notification" class="notification"></div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Búsqueda avanzada de documentos">
+    <title>Búsqueda Avanzada - E.T Prof. Jose Ricardo Guillen Suárez</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>E.T Prof. Jose Ricardo Guillen Suárez</h1>
+                    <p class="subtitle">Repositorio Institucional</p>
+                </div>
+                <nav class="nav" id="mainNav">
+                    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                    <ul class="nav-menu" id="navMenu">
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="repositorio.html">Repositorio</a></li>
+                        <li><a href="busqueda.html" class="active">Búsqueda Avanzada</a></li>
+                        <li><a href="login.html" class="btn-login">Administrar</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <h2>Búsqueda Avanzada</h2>
+                <p>Utiliza múltiples criterios para encontrar documentos específicos</p>
+            </div>
+        </section>
+
+        <section class="search-section">
+            <div class="container">
+                <div class="search-form-card">
+                    <form id="advancedSearchForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="searchTitle">Título del documento</label>
+                                <input type="text" id="searchTitle" placeholder="Buscar por título...">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="searchAuthor">Autor</label>
+                                <input type="text" id="searchAuthor" placeholder="Nombre del autor...">
+                            </div>
+                            <div class="form-group">
+                                <label for="searchCategory">Categoría</label>
+                                <select id="searchCategory">
+                                    <option value="">Todas las categorías</option>
+                                    <option value="tesis">Tesis de Grado</option>
+                                    <option value="proyectos">Proyectos</option>
+                                    <option value="investigacion">Investigaciones</option>
+                                    <option value="manuales">Manuales</option>
+                                    <option value="articulos">Artículos</option>
+                                    <option value="otros">Otros</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="searchDateFrom">Fecha desde</label>
+                                <input type="date" id="searchDateFrom">
+                            </div>
+                            <div class="form-group">
+                                <label for="searchDateTo">Fecha hasta</label>
+                                <input type="date" id="searchDateTo">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="searchKeywords">Palabras clave</label>
+                                <input type="text" id="searchKeywords" placeholder="Separadas por comas...">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="searchDescription">Descripción contiene</label>
+                                <input type="text" id="searchDescription" placeholder="Buscar en descripción...">
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Buscar</button>
+                            <button type="button" id="resetSearch" class="btn btn-secondary">Limpiar</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="search-results">
+                    <div class="results-header">
+                        <h3>Resultados de la búsqueda</h3>
+                        <p class="results-count">Encontrados: <span id="searchResultsCount">0</span> documentos</p>
+                    </div>
+                    <div class="documents-list" id="searchResults">
+                        <div class="empty-state">
+                            <div class="empty-icon">🔍</div>
+                            <h3>Realiza una búsqueda</h3>
+                            <p>Utiliza los filtros anteriores para encontrar documentos específicos</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>E.T Prof. Jose Ricardo Guillen Suárez</h3>
+                    <p>Repositorio Institucional</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="repositorio.html">Repositorio</a></li>
+                        <li><a href="busqueda.html">Búsqueda</a></li>
+                        <li><a href="login.html">Administración</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contacto</h4>
+                    <p>Para más información sobre el repositorio, contacta con la administración de la institución.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 E.T Prof. Jose Ricardo Guillen Suárez. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="notification" class="notification"></div>
+
+    <div id="documentModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeModal">&times;</button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/search.js"></script>
+</body>
+</html>

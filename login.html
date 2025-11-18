@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Acceso administrativo al repositorio">
+    <title>Iniciar Sesión - E.T Prof. Jose Ricardo Guillen Suárez</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>E.T Prof. Jose Ricardo Guillen Suárez</h1>
+                    <p class="subtitle">Repositorio Institucional</p>
+                </div>
+                <nav class="nav" id="mainNav">
+                    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                    <ul class="nav-menu" id="navMenu">
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="repositorio.html">Repositorio</a></li>
+                        <li><a href="busqueda.html">Búsqueda Avanzada</a></li>
+                        <li><a href="login.html" class="btn-login active">Administrar</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="login-section">
+            <div class="container">
+                <div class="login-container">
+                    <div class="login-card">
+                        <div class="login-header">
+                            <h2>Acceso Administrativo</h2>
+                            <p>Ingresa tus credenciales para administrar el repositorio</p>
+                        </div>
+                        <form id="loginForm">
+                            <div class="form-group">
+                                <label for="username">Usuario</label>
+                                <input type="text" id="username" name="username" required placeholder="Ingresa tu usuario">
+                            </div>
+                            <div class="form-group">
+                                <label for="password">Contraseña</label>
+                                <input type="password" id="password" name="password" required placeholder="Ingresa tu contraseña">
+                            </div>
+                            <div class="form-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="rememberMe">
+                                    <span>Recordar sesión</span>
+                                </label>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block">Iniciar Sesión</button>
+                        </form>
+                        <div class="login-footer">
+                            <p class="login-hint">💡 Usuario de prueba: <strong>admin</strong> / Contraseña: <strong>admin123</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>E.T Prof. Jose Ricardo Guillen Suárez</h3>
+                    <p>Repositorio Institucional</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="repositorio.html">Repositorio</a></li>
+                        <li><a href="busqueda.html">Búsqueda</a></li>
+                        <li><a href="login.html">Administración</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contacto</h4>
+                    <p>Para más información sobre el repositorio, contacta con la administración de la institución.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 E.T Prof. Jose Ricardo Guillen Suárez. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="notification" class="notification"></div>
+
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>
